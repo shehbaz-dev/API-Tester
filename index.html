@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API TESTER | SHEHBAZ-MD</title>
+    <style>
+        :root {
+            --bg: #0a0a0f;
+            --card: #1a1a2e;
+            --cyan: #00f7ff;
+            --green: #00ff88;
+            --red: #ff4444;
+            --yellow: #ffcc00;
+            --text: #ffffff;
+            --muted: #8888aa;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Inter', system-ui, sans-serif;
+            background: linear-gradient(135deg, var(--bg) 0%, #0f0f1a 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: var(--text);
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            background: linear-gradient(90deg, var(--cyan), var(--green));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 30px rgba(0, 247, 255, 0.2);
+        }
+
+        .header p {
+            color: var(--muted);
+            margin-top: 8px;
+        }
+
+        /* Input Box */
+        .input-box {
+            background: var(--card);
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(0, 247, 255, 0.2);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--cyan);
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 14px;
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            color: var(--text);
+            font-size: 14px;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .input-group input:focus {
+            border-color: var(--cyan);
+            box-shadow: 0 0 10px rgba(0, 247, 255, 0.3);
+        }
+
+        /* Method Selector */
+        .method-selector {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .method-btn {
+            flex: 1;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            color: var(--muted);
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .method-btn.active {
+            background: linear-gradient(135deg, var(--cyan), var(--green));
+            color: #000;
+            border-color: transparent;
+            font-weight: bold;
+        }
+
+        /* Headers Section */
+        .headers-section {
+            margin-bottom: 15px;
+        }
+
+        .headers-section h4 {
+            color: var(--yellow);
+            margin-bottom: 8px;
+            font-size: 12px;
+        }
+
+        .header-row {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .header-row input {
+            flex: 1;
+            padding: 8px;
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            color: var(--text);
+            font-size: 12px;
+        }
+
+        .add-header {
+            background: rgba(0, 247, 255, 0.1);
+            border: none;
+            color: var(--cyan);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        /* Body Input */
+        .body-input {
+            width: 100%;
+            min-height: 120px;
+            padding: 12px;
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            color: var(--text);
+            font-family: monospace;
+            font-size: 12px;
+            resize: vertical;
+            outline: none;
+        }
+
+        /* Buttons */
+        .send-btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, var(--cyan), var(--green));
+            border: none;
+            border-radius: 12px;
+            color: #000;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 15px;
+        }
+
+        .send-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 247, 255, 0.3);
+        }
+
+        /* Response Box */
+        .response-box {
+            background: var(--card);
+            border-radius: 20px;
+            padding: 20px;
+            border: 1px solid rgba(0, 255, 136, 0.2);
+            margin-top: 20px;
+        }
+
+        .response-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .response-status {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .status-success {
+            background: rgba(0, 255, 136, 0.2);
+            color: var(--green);
+        }
+
+        .status-error {
+            background: rgba(255, 68, 68, 0.2);
+            color: var(--red);
+        }
+
+        .copy-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: var(--cyan);
+            padding: 5px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .response-content {
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 12px;
+            padding: 15px;
+            overflow-x: auto;
+            font-family: monospace;
+            font-size: 12px;
+            max-height: 400px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+            word-break: break-all;
+        }
+
+        /* Loading */
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 3px solid rgba(0, 247, 255, 0.2);
+            border-top-color: var(--cyan);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin: 0 auto 10px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Quick APIs */
+        .quick-apis {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .quick-btn {
+            background: rgba(0, 247, 255, 0.1);
+            border: 1px solid rgba(0, 247, 255, 0.3);
+            padding: 8px 15px;
+            border-radius: 20px;
+            color: var(--cyan);
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.3s;
+        }
+
+        .quick-btn:hover {
+            background: rgba(0, 247, 255, 0.2);
+            transform: scale(1.02);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔧 API TESTER</h1>
+            <p>Test any API endpoint | by Shehbaz</p>
+        </div>
+
+        <div class="input-box">
+            <div class="method-selector">
+                <div class="method-btn active" data-method="GET">GET</div>
+                <div class="method-btn" data-method="POST">POST</div>
+                <div class="method-btn" data-method="PUT">PUT</div>
+                <div class="method-btn" data-method="DELETE">DELETE</div>
+            </div>
+
+            <div class="input-group">
+                <label>🔗 API URL</label>
+                <input type="text" id="apiUrl" placeholder="https://api.example.com/endpoint">
+            </div>
+
+            <div class="headers-section">
+                <h4>📋 HEADERS (Optional)</h4>
+                <div id="headersContainer">
+                    <div class="header-row">
+                        <input type="text" class="header-key" placeholder="Content-Type">
+                        <input type="text" class="header-value" placeholder="application/json">
+                    </div>
+                </div>
+                <button class="add-header" onclick="addHeader()">+ Add Header</button>
+            </div>
+
+            <div class="input-group">
+                <label>📦 REQUEST BODY (JSON format for POST/PUT)</label>
+                <textarea class="body-input" id="requestBody" placeholder='{"key": "value"}'></textarea>
+            </div>
+
+            <button class="send-btn" onclick="sendRequest()">🚀 SEND REQUEST</button>
+
+            <div class="loading" id="loading">
+                <div class="spinner"></div>
+                <div>Sending request...</div>
+            </div>
+        </div>
+
+        <!-- Quick APIs -->
+        <div class="quick-apis">
+            <div class="quick-btn" onclick="setUrl('https://apisaqib.vercel.app/api/v1/1000?q=923212844383')">📡 API 1000</div>
+            <div class="quick-btn" onclick="setUrl('https://apisaqib.vercel.app/api/v1/1001?phone=923212844383')">📡 API 1001</div>
+            <div class="quick-btn" onclick="setUrl('https://apisaqib.vercel.app/api/v1/1002?phone=923212844383')">📡 API 1002</div>
+            <div class="quick-btn" onclick="setUrl('https://apisaqib.vercel.app/api/v1/1003?phone=923212844383')">📡 API 1003</div>
+            <div class="quick-btn" onclick="setUrl('https://apisaqib.vercel.app/api/v1/1004?q=923212844383')">📡 API 1004</div>
+        </div>
+
+        <div class="response-box" id="responseBox" style="display: none;">
+            <div class="response-header">
+                <span class="response-status" id="responseStatus">200 OK</span>
+                <button class="copy-btn" onclick="copyResponse()">📋 Copy Response</button>
+            </div>
+            <div class="response-content" id="responseContent">Loading...</div>
+        </div>
+    </div>
+
+    <script>
+        let currentMethod = 'GET';
+        let headers = [];
+
+        // Method selector
+        document.querySelectorAll('.method-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.method-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentMethod = btn.textContent;
+            });
+        });
+
+        function addHeader() {
+            const container = document.getElementById('headersContainer');
+            const div = document.createElement('div');
+            div.className = 'header-row';
+            div.innerHTML = `
+                <input type="text" class="header-key" placeholder="Header Name">
+                <input type="text" class="header-value" placeholder="Header Value">
+            `;
+            container.appendChild(div);
+        }
+
+        function getHeaders() {
+            const headers = {};
+            const rows = document.querySelectorAll('.header-row');
+            rows.forEach(row => {
+                const key = row.querySelector('.header-key').value.trim();
+                const value = row.querySelector('.header-value').value.trim();
+                if (key && value) {
+                    headers[key] = value;
+                }
+            });
+            return headers;
+        }
+
+        function setUrl(url) {
+            document.getElementById('apiUrl').value = url;
+        }
+
+        async function sendRequest() {
+            const url = document.getElementById('apiUrl').value.trim();
+            if (!url) {
+                alert('Please enter API URL');
+                return;
+            }
+
+            const loading = document.getElementById('loading');
+            const responseBox = document.getElementById('responseBox');
+            
+            loading.style.display = 'block';
+            responseBox.style.display = 'none';
+
+            const headers = getHeaders();
+            const body = document.getElementById('requestBody').value.trim();
+            
+            let options = {
+                method: currentMethod,
+                headers: headers,
+            };
+
+            if (currentMethod !== 'GET' && body) {
+                options.body = body;
+                if (!headers['Content-Type'] && !headers['content-type']) {
+                    options.headers['Content-Type'] = 'application/json';
+                }
+            }
+
+            const startTime = Date.now();
+
+            try {
+                const response = await fetch(url, options);
+                const endTime = Date.now();
+                const time = endTime - startTime;
+                
+                let responseData;
+                const contentType = response.headers.get('content-type');
+                if (contentType && contentType.includes('application/json')) {
+                    responseData = await response.json();
+                    responseData = JSON.stringify(responseData, null, 2);
+                } else {
+                    responseData = await response.text();
+                }
+
+                const statusColor = response.ok ? 'status-success' : 'status-error';
+                document.getElementById('responseStatus').innerHTML = `${response.status} ${response.statusText} (${time}ms)`;
+                document.getElementById('responseStatus').className = `response-status ${statusColor}`;
+                document.getElementById('responseContent').textContent = responseData;
+                
+                responseBox.style.display = 'block';
+            } catch (error) {
+                document.getElementById('responseStatus').innerHTML = `❌ Error: ${error.message}`;
+                document.getElementById('responseStatus').className = 'response-status status-error';
+                document.getElementById('responseContent').textContent = error.message;
+                responseBox.style.display = 'block';
+            } finally {
+                loading.style.display = 'none';
+            }
+        }
+
+        function copyResponse() {
+            const content = document.getElementById('responseContent').textContent;
+            navigator.clipboard.writeText(content);
+            const btn = document.querySelector('.copy-btn');
+            btn.textContent = '✅ Copied!';
+            setTimeout(() => btn.textContent = '📋 Copy Response', 2000);
+        }
+
+        // Enter key submit
+        document.getElementById('apiUrl').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') sendRequest();
+        });
+    </script>
+</body>
+</html>
